@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff4655" />
+    <title>Roast Protocol — Tactical Player Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Roast Protocol home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>ROAST<br />PROTOCOL</span>
+        </a>
+        <div class="system-status"><span></span> SYSTEM ONLINE</div>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="eyebrow"><span></span> TACTICAL PLAYER INTELLIGENCE</div>
+        <h1>YOUR STATS.<br /><em>OUR VERDICT.</em></h1>
+        <p>Assemble a high-voltage player card and find out exactly what the scoreboard has to say about your performance.</p>
+        <div class="hero-stamp" aria-hidden="true">EST.<br />2026</div>
+      </section>
+
+      <section class="workbench" aria-label="Player card builder">
+        <form class="control-deck" id="card-form">
+          <div class="deck-heading">
+            <span>01 / INPUT LOADOUT</span>
+            <b>BUILD YOUR FILE</b>
+          </div>
+
+          <label class="field field-wide">
+            <span>PLAYER HANDLE</span>
+            <input id="player-name" maxlength="18" value="NeonGhost" autocomplete="off" />
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>COMPETITIVE RANK</span>
+              <select id="rank">
+                <option value="iron">Iron</option>
+                <option value="bronze">Bronze</option>
+                <option value="silver">Silver</option>
+                <option value="gold" selected>Gold</option>
+                <option value="platinum">Platinum</option>
+                <option value="diamond">Diamond</option>
+                <option value="ascendant">Ascendant</option>
+                <option value="immortal">Immortal</option>
+                <option value="radiant">Radiant</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>MAIN AGENT</span>
+              <select id="agent">
+                <option value="jett" selected>Jett</option>
+                <option value="sage">Sage</option>
+                <option value="omen">Omen</option>
+                <option value="raze">Raze</option>
+                <option value="cypher">Cypher</option>
+                <option value="viper">Viper</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="metric-stack">
+            <label class="metric-control">
+              <span>K / D RATIO <output id="kd-output">0.82</output></span>
+              <input id="kd" type="range" min="0.2" max="2" value="0.82" step="0.01" />
+            </label>
+            <label class="metric-control">
+              <span>WIN RATE <output id="win-output">43%</output></span>
+              <input id="win-rate" type="range" min="15" max="85" value="43" step="1" />
+            </label>
+            <label class="metric-control">
+              <span>HEADSHOT % <output id="hs-output">12%</output></span>
+              <input id="headshot" type="range" min="2" max="55" value="12" step="1" />
+            </label>
+          </div>
+
+          <div class="intensity-toggle" role="group" aria-label="Roast intensity">
+            <span>ROAST INTENSITY</span>
+            <button type="button" class="intensity active" data-intensity="friendly">FRIENDLY</button>
+            <button type="button" class="intensity" data-intensity="brutal">BRUTAL</button>
+          </div>
+
+          <button class="generate-button" type="submit">
+            <span>GENERATE VERDICT</span><b>↗</b>
+          </button>
+        </form>
+
+        <div class="preview-zone">
+          <div class="preview-heading">
+            <span>02 / LIVE OUTPUT</span>
+            <button id="randomize" type="button">REROLL <b>↻</b></button>
+          </div>
+
+          <article class="player-card rank-gold agent-jett" id="player-card">
+            <div class="card-scanlines" aria-hidden="true"></div>
+            <div class="agent-silhouette" aria-hidden="true">
+              <div class="halo"></div>
+              <div class="head"></div>
+              <div class="body-shape"></div>
+              <div class="agent-letter">J</div>
+            </div>
+            <div class="card-topline">
+              <span class="classification">UNRATED // 001</span>
+              <span class="rank-badge" id="card-rank-badge"><i></i> GOLD</span>
+            </div>
+            <div class="card-content">
+              <p class="card-label">COMBAT RECORD</p>
+              <h2 id="card-name">NEONGHOST</h2>
+              <p class="agent-name" id="card-agent">JETT <span>// DUELIST</span></p>
+              <div class="stat-row">
+                <div><strong id="card-kd">0.82</strong><span>K / D</span></div>
+                <div><strong id="card-win">43%</strong><span>WIN RATE</span></div>
+                <div><strong id="card-hs">12%</strong><span>HEADSHOT</span></div>
+              </div>
+              <div class="verdict-box">
+                <span>FIELD NOTES</span>
+                <p id="card-roast">“Your aim is still in the warm-up lobby.”</p>
+              </div>
+            </div>
+            <div class="card-corner">RP<br />26</div>
+          </article>
+
+          <div class="action-row">
+            <button type="button" id="share-button" class="secondary-action">COPY VERDICT</button>
+            <button type="button" id="download-button" class="download-button">DOWNLOAD PNG <span>↓</span></button>
+          </div>
+          <p id="toast" class="toast" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer>
+        <span>MADE FOR FUN</span>
+        <span>MADE FOR THE <i>MENTALLY BOOMED.</i></span>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
